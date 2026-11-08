@@ -43,23 +43,86 @@
             border: none;
             padding: 0;
             background: transparent;
+            color: #fff;
             max-width: 100vw;
             max-height: 100vh;
             cursor: zoom-out;
         }
         #lightbox:focus {
-            /* The dialog itself gets focus when it opens. It is not a
-               control, so a focus ring on it gives no information. */
+            /* If the dialog itself gets focus, do not show a ring on it.
+               It is not a control, so the ring gives no information. */
             outline: none;
         }
         #lightbox::backdrop {
-            background: rgba(0, 0, 0, 0.85);
+            background: rgba(0, 0, 0, 0.92);
         }
         #lightbox img {
             display: block;
             max-width: calc(100vw - 32px);
-            max-height: calc(100vh - 32px);
+            max-height: calc(100vh - 80px);
+            margin: 0 auto;
             border-radius: 12px;
+        }
+        .lightbox-caption {
+            margin: 12px 0 0;
+            font-size: 14px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            cursor: default;
+        }
+        #lightbox button {
+            position: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        #lightbox button:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        #lightbox button:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+        #lightbox button svg {
+            width: 20px;
+            height: 20px;
+        }
+        .lightbox-close {
+            top: 16px;
+            right: 16px;
+        }
+        .lightbox-prev,
+        .lightbox-next {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .lightbox-prev {
+            left: 16px;
+        }
+        .lightbox-next {
+            right: 16px;
+        }
+        /* On narrow screens, the side buttons would cover the image.
+           Move them to the bottom corners instead. */
+        @media (max-width: 600px) {
+            #lightbox img {
+                max-height: calc(100vh - 160px);
+            }
+            .lightbox-prev,
+            .lightbox-next {
+                top: auto;
+                bottom: 16px;
+                transform: none;
+            }
         }
         li {
             margin-bottom: 8px;
@@ -88,25 +151,40 @@
     <section>
         <h2>Android</h2>
         <ol>
-            <li>Go to <a href="https://groups.google.com/g/tenuki-android-beta">https://groups.google.com/g/tenuki-android-beta</a> and click "Join". Make sure you are logged in with the Google account you use for the Play Store.</li>
-            <li>Next, go to <a href="https://play.google.com/apps/testing/com.lazerwalker.tenuki">https://play.google.com/apps/testing/com.lazerwalker.tenuki</a> and click "Become a Tester".</li>
-            <li>On your phone, go to <a href="https://play.google.com/store/apps/details?id=com.lazerwalker.tenuki">https://play.google.com/store/apps/details?id=com.lazerwalker.tenuki</a> and install the app.</li>
+            <li>Go <a href="https://groups.google.com/g/tenuki-android-beta">here</a> and click "Join" to join the testing Google Group. Make sure you are logged in with the Google account you use for the Play Store.</li>
+            <li>Next, go to <a href="https://play.google.com/apps/testing/com.lazerwalker.tenuki">here</a> and click "Become a Tester".</li>
+            <li>On your phone, go <a href="https://play.google.com/store/apps/details?id=com.lazerwalker.tenuki">here</a> and install the app. If it says the app cannot be found, try waiting a few minutes, sometimes it takes Google a few minutes to give you proper permissions.</li>
         </ol>
     </section>
 
-    <dialog id="lightbox" aria-label="Screenshot viewer"><img alt=""></dialog>
+    <dialog id="lightbox" aria-label="Screenshot viewer">
+        <button type="button" class="lightbox-close" aria-label="Close" autofocus>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <button type="button" class="lightbox-prev" aria-label="Previous screenshot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="lightbox-next" aria-label="Next screenshot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <img alt="">
+        <p class="lightbox-caption" aria-live="polite"></p>
+    </dialog>
 
     <script>
         const lightbox = document.getElementById("lightbox");
         const lightboxImg = lightbox.querySelector("img");
+        const caption = lightbox.querySelector(".lightbox-caption");
         const links = [...document.querySelectorAll(".screenshots a")];
         let current = 0;
 
         function show(index) {
             current = (index + links.length) % links.length;
             const link = links[current];
+            const alt = link.querySelector("img").alt;
             lightboxImg.src = link.href;
-            lightboxImg.alt = link.querySelector("img").alt;
+            lightboxImg.alt = alt;
+            caption.textContent = `${current + 1} of ${links.length}: ${alt}`;
         }
 
         links.forEach((link, index) => {
@@ -116,7 +194,19 @@
                 lightbox.showModal();
             });
         });
-        lightbox.addEventListener("click", () => lightbox.close());
+
+        lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+        lightbox.querySelector(".lightbox-prev").addEventListener("click", () => show(current - 1));
+        lightbox.querySelector(".lightbox-next").addEventListener("click", () => show(current + 1));
+
+        // A click on the backdrop or on the image closes the dialog.
+        // A click on a button or on the caption does not.
+        lightbox.addEventListener("click", (event) => {
+            if (event.target === lightbox || event.target === lightboxImg) {
+                lightbox.close();
+            }
+        });
+
         lightbox.addEventListener("keydown", (event) => {
             if (event.key === "ArrowRight") {
                 event.preventDefault();
