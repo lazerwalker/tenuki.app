@@ -1,18 +1,25 @@
 <h1>Tenuki Privacy Policy</h1>
-<p><em>Last updated: October 22, 2026</em></p>
+<p><em>Last updated: November 27, 2026</em></p>
 
 <p>Tenuki is made by Emilia Walker, who is responsible for the data described here. Contact: tenuki[AT]lazerwalker.com</a>.</p>
 
 <h2>Summary</h2>
-<p>Tenuki has no ads, no analytics, no tracking, and no cookies. Most of your data stays on your device. Tenuki sends data to other services only to report crashes, to send push notifications, to check for app updates, and to connect to Go servers that you choose to log in to.</p>
+<p>Tenuki has no ads, no tracking, and no cookies. Most of your data stays on your device. Tenuki sends data to other services only to report crashes and app performance, to send push notifications, to check for app updates, and to connect to Go servers that you choose to log in to.</p>
 
 <h2>On your device</h2>
 <p>Your game history, settings, and board analysis stay on your device. Photos from the camera board scanner are processed on your device and are not uploaded, and AI game analysis happens on your device.</p>
 <p>When you log in to a Go server, Tenuki keeps your login details in your device's secure storage (the iOS Keychain or the Android Keystore), so that it can log you in again. For Fox, Tenuki keeps a hash of your password, not the password itself. Deleting the app removes this data.</p>
 
-<h2>Crash reports</h2>
+<h2>Crash and diagnostic reports</h2>
 <p>When the app crashes or has an error, it sends a report to <a href="https://sentry.io">Sentry</a>. A report contains technical details about the error, your device model, operating system version, device language and region, app version, and a random identifier for this installation of the app. Reports do not contain your IP address, your messages, or your account names.</p>
-<p>We use this data to find and fix bugs, which is our legitimate interest in keeping the app working. Sentry keeps reports for up to 90 days. Sentry is in the United States. For more information, see <a href="https://docs.sentry.io/security-legal-pii/security/mobile-privacy/">Sentry's mobile privacy information</a>.</p>
+<p>The app also sends a small number of diagnostic reports to Sentry that are not errors:</p>
+<ul>
+<li>Once for each app version, your device's language settings, so that we can choose which languages to translate the app into.</li>
+<li>If you turn on E-ink Mode on a device that Tenuki did not detect as an e-ink device, a report with your device model, so that we can detect that device in the future.</li>
+<li>Once for each app version, after you use AI analysis for about one minute, how fast the AI runs on your device: its speed, how much analysis was measured, the AI model, which processor the AI ran on, and your device model, operating system version, and chip name. This report does not contain your games or board positions.</li>
+</ul>
+<p>Diagnostic reports contain the same app version and installation identifier as crash reports.</p>
+<p>We use this data to find and fix bugs and to improve the app's languages and performance, which is our legitimate interest in keeping the app working well. Sentry keeps reports for up to 90 days. Sentry is in the United States. For more information, see <a href="https://docs.sentry.io/security-legal-pii/security/mobile-privacy/">Sentry's mobile privacy information</a>.</p>
 
 <h2>Push notifications</h2>
 <p>If you log in to online-go.com (OGS) and allow notifications, our push server (hosted by Hetzner in Nuremberg, Germany) stores your OGS user ID, an encrypted OGS login token, a device identifier, a push token from Apple or Google, and your notification settings. The server uses these to watch your OGS games and to tell you when it is your turn, or when someone sends you a message.</p>
